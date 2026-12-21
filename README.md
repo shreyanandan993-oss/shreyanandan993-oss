@@ -2,6 +2,8 @@
 
 B.Tech CSE (Data Science) student exploring AI, machine learning and data. I enjoy building thoughtful, interactive projects that make everyday experiences clearer and more engaging.
 
+**Featured projects** · [Drape & Dew](https://github.com/shreyanandan993-oss/drape-and-dew) · [LearnMate AI](https://github.com/shreyanandan993-oss/LearnMate-AI)
+
 ## Featured project · Drape & Dew
 
 Drape & Dew is a fashion and beauty storefront prototype for makeup, skincare, apparel and accessories. It explores a familiar shopping problem: products and information can be spread across separate categories, while comparing options such as makeup shades takes extra effort. The storefront brings discovery, category filters, shade previews, product details, saved items and personalized shopping guidance into one responsive experience.
@@ -20,9 +22,13 @@ A small Snake-inspired game coded in JavaScript. This looping animation shows th
 - Building friendly web experiences with JavaScript
 - How thoughtful design can make digital tools easier to use
 
-## Also building
+## Featured project · LearnMate AI
 
-[LearnMate AI](https://github.com/shreyanandan993-oss/LearnMate-AI) — a learning platform prototype with guided study tools, curiosity discovery and practice activities.
+[LearnMate AI](https://github.com/shreyanandan993-oss/LearnMate-AI) — a learning platform prototype that helps students bring scattered study materials into one workspace. It combines a guided AI Study Buddy, quizzes, interactive study tools, a PDF vault and study groups to support active revision.
+
+**Explore:** [Live preview](https://learnmate-ai-one.vercel.app/) · [Source code](https://github.com/shreyanandan993-oss/LearnMate-AI)
+
+This project is a fork of [Hiron’s LearnMate AI](https://github.com/hironbiswas57-droid/LEARNINGBUDDY).
 
 ## 🎵 On repeat
 
