@@ -17,7 +17,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <canvas id="c" aria-label="Glowloop game field"></canvas>
 
 <style>
-.hud{position:fixed;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;font-weight:700;text-shadow:0 2px 8px #0008}
+.hud{position:fixed;z-index:1;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;font-weight:700;text-shadow:0 2px 8px #0008}
 .hud b{display:block;font-size:30px;line-height:1.1}
 .hud small{font-size:13px;opacity:.75}
 #hearts{font-size:24px;color:#ff7a9c;letter-spacing:3px}
@@ -29,9 +29,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <div><small>Score</small><b id="score">0</b><div id="hearts">♥♥♥</div></div>
   <div class="mid"><small>Sunrise in</small><b id="time">60</b></div>
   <div class="btns"><button id="pause">Pause</button><button id="mute">Sound on</button></div>
+</div>
 
 <style>
-.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#0b0a2299;overflow:auto}
+.screen{position:fixed;z-index:2;pointer-events:auto;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#0b0a2299;overflow:auto}
 .screen[hidden]{display:none}
 .card{max-width:420px;width:100%;text-align:center;margin:auto}
 h1{font-size:clamp(48px,14vw,76px);color:var(--gold);text-shadow:0 0 28px #ffb02e99,0 5px 0 #7a3f8f;line-height:1;margin-bottom:10px}
