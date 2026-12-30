@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glowloop arcade game</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- Standalone browser edition -->
+<style>
+:root{--ink:#fff6dc;--gold:#ffd66b;--night:#141236}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--night);color:var(--ink);font-family:Fredoka,"Arial Rounded MT Bold",Nunito,system-ui,sans-serif;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Glowloop game field"></canvas>
+
+<style>
+.hud{position:fixed;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;font-weight:700;text-shadow:0 2px 8px #0008}
+.hud b{display:block;font-size:30px;line-height:1.1}
+.hud small{font-size:13px;opacity:.75}
+#hearts{font-size:24px;color:#ff7a9c;letter-spacing:3px}
+.btns{display:flex;gap:8px;pointer-events:auto}
+.btns button{font:700 14px Fredoka,"Arial Rounded MT Bold",Nunito,system-ui,sans-serif;color:var(--ink);background:#ffffff1f;border:0;border-radius:20px;padding:8px 13px;cursor:pointer}
+.mid{text-align:center}
+</style>
+<div class="hud">
+  <div><small>Score</small><b id="score">0</b><div id="hearts">♥♥♥</div></div>
+  <div class="mid"><small>Sunrise in</small><b id="time">60</b></div>
+  <div class="btns"><button id="pause">Pause</button><button id="mute">Sound on</button></div>
+
+<style>
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#0b0a2299;overflow:auto}
+.screen[hidden]{display:none}
+.card{max-width:420px;width:100%;text-align:center;margin:auto}
+h1{font-size:clamp(48px,14vw,76px);color:var(--gold);text-shadow:0 0 28px #ffb02e99,0 5px 0 #7a3f8f;line-height:1;margin-bottom:10px}
+.card p{font-size:18px;line-height:1.4;margin:8px 0}
+ul{list-style:none;text-align:left;margin:16px auto;display:inline-block;font-size:16px;line-height:2}
+li i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:10px;box-shadow:0 0 10px currentColor;background:currentColor}
+.go{display:block;margin:8px auto 0;font:700 22px Fredoka,"Arial Rounded MT Bold",Nunito,system-ui,sans-serif;background:var(--gold);color:#3a1d4d;border:0;border-radius:40px;padding:14px 44px;cursor:pointer;box-shadow:0 5px 0 #b9772a}
+.reward{display:block;margin:14px auto 0;padding:10px 20px;border:1px solid #ffd66b88;border-radius:24px;background:#332653;color:#fff6dc;font:700 16px system-ui;cursor:pointer}
+.reward[hidden],#adNote[hidden]{display:none}
+#adNote{font-size:13px;color:#ffd9a1;margin:10px auto}
+.go:disabled,.reward:disabled{opacity:.6;cursor:wait}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #b9772a}
+@media (max-height:600px){
+  .screen{padding:8px}
+  .card{max-width:640px}
+  h1{font-size:44px;margin-bottom:2px}
+  .card p{font-size:15px;margin:4px 0}
+  ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;font-size:13px;line-height:1.9;margin:6px auto}
+  ul[hidden]{display:none}
+  .go{font-size:19px;padding:10px 38px;margin-top:6px}
+}
+</style>
+<div class="screen" id="screen">
+  <div class="card">
+    <h1 id="title">Glowloop arcade game</h1>
+    <p id="msg">You're a firefly. <b>Draw a loop of light</b> around the wisps to catch them before sunrise.</p>
+    <ul id="help">
+      <li><i style="color:#8ff7e0"></i>Wisp: more in one loop scores far more</li>
+      <li><i style="color:#ffd66b"></i>Golden wisp: bonus points and time</li>
+      <li><i style="color:#ff9be4"></i>Bloom: blows every gloom away</li>
+      <li><i style="color:#e0475f"></i>Gloom: don't touch, don't loop it</li>
+    </ul>
+    <p id="ctrl">Mouse, drag a finger, or use arrows / WASD</p>
+    <button class="go" id="go">Play</button>
+    <button class="reward" id="reward" hidden>Watch ad · Continue</button>
+    <p id="adNote" role="status" aria-live="polite" hidden></p>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id), cv=$('c'), g=cv.getContext('2d');
+let W=600,H=600,S=1,DPR=1;
+function resize(){
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent);
+  DPR=ios?1:Math.min(devicePixelRatio||1,2);
+  cv.width=innerWidth*DPR; cv.height=innerHeight*DPR;
+  S=Math.max(.55,Math.min(1.5,Math.min(innerWidth,innerHeight)/600));
+  W=innerWidth/S; H=innerHeight/S;
+}
+addEventListener('resize',resize); resize();
+
+const rand=(a,b)=>a+Math.random()*(b-a), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* CrazyGames SDK: every call is guarded so the game also runs without it */
+let sdk=null,store=null,playing=false,sdkMute=false,best=0;
+let adPending=false,adShowing=false,adsUnavailable=false,revived=false;
+let playSeconds=0,lastMidgameAt=0,adSerial=0;
+try{store=window.localStorage}catch(e){}
+const loadBest=()=>{try{best=Math.max(best,+store.getItem('glowloop-best')||0)}catch(e){}};
+loadBest();
+function sdkGame(name){try{sdk&&sdk.game[name]()}catch(e){}}
+function setPlaying(on){
+  if(on===playing)return;
+  playing=on;sdkGame(on?'gameplayStart':'gameplayStop');
+}
+// CrazyGames SDK is not used in this standalone edition.
+
+/* sound */
+let ac=null,master=null,muted=false;
+function syncAudio(){
+  if(master&&ac)master.gain.setTargetAtTime(muted||sdkMute||adShowing?0:1,ac.currentTime,.015);
+}
+function tone(f,d=.2,type='sine',vol=.12,when=0){
+  if(muted||sdkMute||!ac)return;
+  const t=ac.currentTime+when,o=ac.createOscillator(),v=ac.createGain();
+  o.type=type;o.frequency.value=f;v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(v).connect(master||ac.destination);o.start(t);o.stop(t+d);
+}
+const scale=[523,587,659,784,880,1047,1175,1319,1568,1760];
+const chime=n=>{for(let i=0;i<Math.min(n,8);i++)tone(scale[i+1],.35,'triangle',.11,i*.065)};
+
+/* state */
+let state='menu',score,hearts,time,elapsed,trail,wisps,glooms,parts,texts,hurt,shake,streak,streakT,spawnT,gloomT,clock=0,flashes;
+const me={x:W/2,y:H/2,vx:0,vy:0}, aim={x:W/2,y:H/2}, keys={};
+
+function reset(){
+  score=0;hearts=3;time=60;elapsed=0;revived=false;trail=[];wisps=[];glooms=[];parts=[];texts=[];flashes=[];
+  hurt=2;shake=0;streak=0;streakT=0;spawnT=0;gloomT=5;
+  me.x=aim.x=W/2;me.y=aim.y=H/2;me.vx=me.vy=0;
+  for(let i=0;i<8;i++)addWisp('n');
+  addGloom(); hud();
+}
+function spot(min){
+  let x,y,i=0;
+  do{x=rand(40,W-40);y=rand(90,H-40)}while(Math.hypot(x-me.x,y-me.y)<min&&++i<30);
+  return {x,y};
+}
+function addWisp(kind){
+  if(!kind){const r=Math.random();kind=r<.08?'gold':(r<.12&&glooms.length>2)?'bloom':'n'}
+  const a=rand(0,7),sp=kind==='gold'?55:28;
+  wisps.push({...spot(80),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,kind,ph:rand(0,7),born:0});
+}
+function addGloom(){
+  const a=rand(0,7),sp=40+Math.min(elapsed,90)*.8;
+  glooms.push({...spot(220),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:rand(15,23),ph:rand(0,7),born:0});
+}
+function burst(x,y,col,n=14){
+  for(let i=0;i<n;i++){const a=rand(0,7),s=rand(30,220);parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(.4,1),col,r:rand(1.5,4)})}
+}
+const say=(x,y,t,col='#fff6dc',size=24)=>texts.push({x:clamp(x,90,W-90),y:clamp(y,100,H-30),t,col,size,life:1.3});
+function hud(){
+  $('score').textContent=score;$('time').textContent=Math.ceil(time);
+  $('hearts').textContent='♥'.repeat(hearts)+'♡'.repeat(3-hearts);
+}
+
+/* loop logic */
+function cross(a,b,c,d){
+  const rx=b.x-a.x,ry=b.y-a.y,sx=d.x-c.x,sy=d.y-c.y,den=rx*sy-ry*sx;
+  if(!den)return null;
+  const t=((c.x-a.x)*sy-(c.y-a.y)*sx)/den,u=((c.x-a.x)*ry-(c.y-a.y)*rx)/den;
+  return t>=0&&t<=1&&u>=0&&u<=1?{x:a.x+rx*t,y:a.y+ry*t}:null;
+}
+function inside(p,poly){
+  let k=false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const a=poly[i],b=poly[j];
+    if((a.y>p.y)!==(b.y>p.y)&&p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)k=!k;
+  }
+  return k;
+}
+const area=p=>Math.abs(p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a.x*b.y-b.x*a.y},0))/2;
+
+function checkLoop(){
+  const n=trail.length-1;
+  for(let i=n-6;i>=0;i--){
+    const x=cross(trail[n-1],trail[n],trail[i],trail[i+1]);
+    if(!x)continue;
+    const poly=[x,...trail.slice(i+1,n)];
+    if(area(poly)<900)continue;
+    close(poly);trail=[{x:me.x,y:me.y,age:0}];return;
+  }
+  // forgiving close: brushing an older part of the trail counts too
+  for(let i=n-12;i>=0;i--){
+    if(Math.hypot(trail[n].x-trail[i].x,trail[n].y-trail[i].y)>14)continue;
+    const poly=trail.slice(i);
+    if(area(poly)<2500)continue;
+    close(poly);trail=[{x:me.x,y:me.y,age:0}];return;
+  }
+}
+function close(poly){
+  const bad=glooms.filter(o=>o.born>.8&&inside(o,poly));
+  if(bad.length){
+    flashes.push({poly,life:.5,col:'224,71,95'});streak=0;
+    say(bad[0].x,bad[0].y-30,'Gloom spoiled the loop!','#ff8a9c',20);tone(110,.35,'sawtooth',.1);return;
+  }
+  const got=wisps.filter(w=>inside(w,poly));
+  flashes.push({poly,life:.5,col:got.length?'255,214,107':'255,246,220'});
+  if(!got.length){tone(330,.1,'sine',.06);return}
+  wisps=wisps.filter(w=>!got.includes(w));
+  streak=streakT>0?streak+1:1;streakT=4;
+  const n=got.length,mult=Math.min(streak,5);
+  let pts=10*n*n*mult,bonus=n*.6,cx=0,cy=0;
+  for(const w of got){
+    cx+=w.x/n;cy+=w.y/n;burst(w.x,w.y,colors[w.kind]);
+    if(w.kind==='gold'){pts+=100;bonus+=4}
+    if(w.kind==='bloom'){
+      glooms.forEach(o=>burst(o.x,o.y,'#ff9be4',18));glooms=[];gloomT=4;
+      say(W/2,H/3,'Bloom! Gloom cleared','#ff9be4',30);
+    }
+  }
+  score+=pts;time=Math.min(75,time+bonus);chime(n+mult-1);
+  const word=n>=7?'DAZZLING! ':n>=5?'Superb! ':n>=3?'Lovely! ':'';
+  say(cx,cy,word+'+'+pts,'#ffd66b',22+Math.min(n,8)*3);
+  if(mult>1)say(cx,cy+32,'Streak ×'+mult,'#8ff7e0',18);
+  if(n>=5)shake=.25;
+  hud();
+}
+
+/* update */
+function update(dt){
+  elapsed+=dt;playSeconds+=dt;time-=dt;hurt-=dt;streakT-=dt;
+  const kx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),ky=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
+  if(kx||ky){const l=Math.hypot(kx,ky);aim.x=me.x+kx/l*60;aim.y=me.y+ky/l*60}
+  aim.x=clamp(aim.x,10,W-10);aim.y=clamp(aim.y,10,H-10);
+  const dx=aim.x-me.x,dy=aim.y-me.y,d=Math.hypot(dx,dy),sp=Math.min(360,d*9),ease=1-Math.exp(-14*dt);
+  me.vx+=((d?dx/d*sp:0)-me.vx)*ease;me.vy+=((d?dy/d*sp:0)-me.vy)*ease;
+  me.x+=me.vx*dt;me.y+=me.vy*dt;
+
+  trail.forEach(p=>p.age+=dt);
+  while(trail.length&&trail[0].age>2.1)trail.shift();
+  const last=trail[trail.length-1];
+  if(!last||Math.hypot(me.x-last.x,me.y-last.y)>6){trail.push({x:me.x,y:me.y,age:0});if(trail.length>8)checkLoop()}
+
+  for(const o of [...wisps,...glooms]){
+    o.born+=dt;o.x+=o.vx*dt;o.y+=o.vy*dt;
+    if(o.x<20||o.x>W-20){o.vx*=-1;o.x=clamp(o.x,20,W-20)}
+    if(o.y<80||o.y>H-20){o.vy*=-1;o.y=clamp(o.y,80,H-20)}
+  }
+  for(const o of glooms){
+    if(o.born<.8)continue;
+    if(hurt<=0&&Math.hypot(o.x-me.x,o.y-me.y)<o.r+7){
+      hearts--;hurt=1.6;shake=.45;streak=0;trail=[];burst(me.x,me.y,'#ff7a9c',26);tone(90,.5,'sawtooth',.16);hud();
+    }
+    for(let i=trail.length-1;i>=0;i--){
+      if(Math.hypot(o.x-trail[i].x,o.y-trail[i].y)<o.r){
+        burst(trail[i].x,trail[i].y,'#fff6dc',6);trail=trail.slice(i+1);tone(180,.12,'square',.05);break;
+      }
+    }
+  }
+  if((spawnT-=dt)<=0){spawnT=.45;if(wisps.length<Math.min(18,8+W*H/90000))addWisp()}
+  if((gloomT-=dt)<=0){gloomT=7;if(glooms.length<Math.min(9,2+W*H/160000))addGloom()}
+  $('time').textContent=Math.ceil(Math.max(0,time));
+  $('time').style.color=time<10?'#ff8a9c':'';
+  if(time<=0||hearts<=0)end();
+}
+
+/* drawing */
+const colors={n:'#8ff7e0',gold:'#ffd66b',bloom:'#ff9be4'};
+const stars=Array.from({length:90},()=>[Math.random(),Math.random()*.8,rand(.5,1.8),rand(0,7)]);
+function glow(x,y,r,col,a=1){
+  const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,'transparent');
+  g.globalAlpha=a;g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.globalAlpha=1;
+}
+function circle(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function scenery(){
+  const dawn=state==='menu'?0:clamp((25-time)/25,0,1);
+  const mix=(a,b)=>`rgb(${a.map((v,i)=>v+(b[i]-v)*dawn|0)})`;
+  const sky=g.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,mix([14,12,44],[72,58,120]));sky.addColorStop(1,mix([48,34,92],[235,128,104]));
+  g.fillStyle=sky;g.fillRect(-20,-20,W+40,H+40);
+  for(const [x,y,r,p] of stars){g.globalAlpha=(1-dawn*.8)*(.45+.35*Math.sin(clock*2+p));circle(x*W,y*H,r,'#fff')}
+  g.globalAlpha=1;
+  [[70,'#241c56',.009,0],[42,'#171241',.015,2]].forEach(([h,c,f,o])=>{
+    g.fillStyle=c;g.beginPath();g.moveTo(-20,H+20);
+    for(let x=-20;x<=W+40;x+=20)g.lineTo(x,H-h-Math.sin(x*f+o)*22);
+    g.lineTo(W+40,H+20);g.fill();
+  });
+}
+function draw(){
+  g.setTransform(DPR*S,0,0,DPR*S,0,0);
+  if(shake>0)g.translate(rand(-9,9)*shake,rand(-9,9)*shake);
+  scenery();
+  for(const f of flashes){
+    g.fillStyle=`rgba(${f.col},${f.life*.7})`;g.beginPath();f.poly.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.fill();
+  }
+  g.lineCap='round';
+  for(let i=1;i<trail.length;i++){
+    const a=trail[i-1],b=trail[i],k=1-b.age/2.1;
+    for(const [w,c] of [[14,`rgba(255,190,70,${k*.25})`],[4,`rgba(255,240,180,${k})`]]){
+      g.strokeStyle=c;g.lineWidth=w*(.4+k*.6);g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+    }
+  }
+  for(const w of wisps){
+    const col=colors[w.kind],y=w.y+Math.sin(clock*3+w.ph)*3,pop=Math.min(1,w.born*3),flap=Math.sin(clock*14+w.ph)*3;
+    glow(w.x,y,26*pop,col,.55);
+    g.fillStyle='#ffffff66';
+    for(const s of [-1,1]){g.beginPath();g.ellipse(w.x+s*8*pop,y-4,6*pop,(3+Math.abs(flap))*pop,s*-.5,0,7);g.fill()}
+    circle(w.x,y,7.5*pop,col);
+    circle(w.x-2.5,y-1,1.4*pop,'#2a1c4a');circle(w.x+2.5,y-1,1.4*pop,'#2a1c4a');
+    if(w.kind!=='n'){g.strokeStyle=col;g.lineWidth=1.5;g.beginPath();g.arc(w.x,y,14+Math.sin(clock*6)*2,0,7);g.stroke()}
+  }
+  for(const o of glooms){
+    g.globalAlpha=o.born<.8?.3+.3*Math.sin(clock*20):1;
+    g.fillStyle='#12081f';g.strokeStyle='#e0475f';g.lineWidth=2.5;g.beginPath();
+    for(let i=0;i<=18;i++){const a=i/18*6.283+clock*.7+o.ph,r=o.r*(i%2?.82:1.3);g.lineTo(o.x+Math.cos(a)*r,o.y+Math.sin(a)*r)}
+    g.fill();g.stroke();
+    for(const s of [-1,1]){circle(o.x+s*6,o.y-2,3.6,'#ff6b7f');circle(o.x+s*5,o.y-1,1.6,'#12081f')}
+    g.globalAlpha=1;
+  }
+  if(state!=='menu'&&!(hurt>0&&hurt<1.6&&Math.sin(clock*35)<0)){
+    glow(me.x,me.y,38,'#ffd66b',.8);
+    g.save();g.translate(me.x,me.y);g.rotate(Math.hypot(me.vx,me.vy)>10?Math.atan2(me.vy,me.vx):-1.57);
+    g.fillStyle='#ffffffb0';const f=.5+Math.abs(Math.sin(clock*22));
+    for(const s of [-1,1]){g.beginPath();g.ellipse(-2,s*8*f,9,5*f,s*.6,0,7);g.fill()}
+    circle(-5,0,8,'#fff3a8');circle(5,0,6,'#4a2a55');circle(8,-2.5,1.8,'#fff');circle(8,2.5,1.8,'#fff');
+    g.restore();
+  }
+  for(const p of parts){g.globalAlpha=Math.min(1,p.life*1.6);circle(p.x,p.y,p.r,p.col)}
+  g.globalAlpha=1;g.textAlign='center';
+  for(const t of texts){
+    g.globalAlpha=Math.min(1,t.life*2);g.font=`700 ${t.size}px Fredoka,"Arial Rounded MT Bold",Nunito,system-ui,sans-serif`;
+    g.lineWidth=5;g.strokeStyle='#1a1038cc';g.strokeText(t.t,t.x,t.y);g.fillStyle=t.col;g.fillText(t.t,t.x,t.y);
+  }
+  g.globalAlpha=1;
+  if(state==='play'&&elapsed<6){g.font='500 17px Fredoka,"Arial Rounded MT Bold",Nunito,system-ui,sans-serif';g.fillStyle='#fff6dc';g.fillText('Circle the wisps, then cross your own trail',W/2,H-24)}
+}
+
+/* flow */
+function start(){
+  if(adPending)return;
+  if(!ac){try{
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    master=ac.createGain();master.connect(ac.destination);syncAudio();
+  }catch(e){}}
+  if(ac&&ac.state==='suspended')ac.resume();
+  if(state!=='paused')reset();
+  state='play';$('screen').hidden=true;$('go').blur();setPlaying(true);
+}
+function panel(title,msg,btn,help){
+  $('title').textContent=title;$('msg').innerHTML=msg;$('go').textContent=btn;
+  $('help').hidden=$('ctrl').hidden=!help;$('screen').hidden=false;
+  $('reward').hidden=true;$('adNote').hidden=true;
+}
+function adMessage(message){
+  $('adNote').textContent=message;$('adNote').hidden=!message;
+}
+function refreshReward(){
+  $('reward').hidden=!(state==='over'&&sdk&&sdk.ad&&!adsUnavailable&&!revived);
+}
+function revive(){
+  if(state!=='over'||revived)return;
+  revived=true;hearts=1;time=Math.max(time,15);hurt=2;trail=[];
+  glooms=glooms.filter(o=>Math.hypot(o.x-me.x,o.y-me.y)>160);
+  aim.x=me.x;aim.y=me.y;state='play';$('screen').hidden=true;
+  $('reward').hidden=true;setPlaying(true);hud();
+}
+function requestGameAd(kind){
+  if(adPending||!sdk||!sdk.ad||adsUnavailable||state!=='over')return;
+  if(kind==='rewarded'&&revived)return;
+  const serial=++adSerial;
+  adPending=true;$('go').disabled=true;$('reward').disabled=true;
+  adMessage('Loading ad…');
+  let finished=false;
+  const timeout=setTimeout(()=>finish(false,{code:'timeout'}),15000);
+  function finish(success,error){
+    if(finished||serial!==adSerial)return;
+    finished=true;clearTimeout(timeout);adPending=false;adShowing=false;syncAudio();
+    $('go').disabled=false;$('reward').disabled=false;
+    if(error&&error.code==='adsDisabled')adsUnavailable=true;
+    adMessage(success?'':kind==='rewarded'?'Ad unavailable. You can play again.':'');
+    refreshReward();
+    if(success&&kind==='rewarded')revive();
+    if(success&&kind==='midgame')$('reward').hidden=true;
+  }
+  try{
+    sdk.ad.requestAd(kind,{
+      adStarted:()=>{if(finished)return;clearTimeout(timeout);adShowing=true;syncAudio()},
+      adFinished:()=>finish(true),
+      adError:error=>finish(false,error)
+    });
+  }catch(error){finish(false,error)}
+}
+function pause(focusLost){
+  if(state!=='play')return;
+  if(focusLost!==true)setPlaying(false); else playing=false; // the platform tracks focus loss
+  state='paused';for(const k in keys)delete keys[k];
+  panel('Paused','Your firefly is resting.','Resume');
+}
+function end(){
+  state='over';const rec=score>best;
+  setPlaying(false);if(rec&&best>0)sdkGame('happytime');
+  if(rec){best=score;try{store.setItem('glowloop-best',best)}catch(e){}}
+  const head=hearts<=0?'Snuffed out':'Sunrise!';
+  panel(head,`You scored <b>${score}</b><br>${rec?'A new best!':'Best: '+best}`,'Play again');
+  refreshReward();
+  [784,659,523].forEach((f,i)=>tone(f,.5,'triangle',.12,i*.16));
+  // Only request an ad at a completed run after three minutes of play.
+  if(sdk&&sdk.ad&&!adsUnavailable&&playSeconds-lastMidgameAt>=180){
+    lastMidgameAt=playSeconds;requestGameAd('midgame');
+  }
+}
+$('go').onclick=start;
+$('reward').onclick=()=>requestGameAd('rewarded');
+$('pause').onclick=e=>{e.target.blur();state==='paused'?start():pause()};
+$('mute').onclick=e=>{muted=!muted;syncAudio();e.target.textContent=muted?'Sound off':'Sound on';e.target.blur()};
+const keyName=e=>/^Key[WASDP]$/.test(e.code)?e.code[3].toLowerCase():e.key;
+addEventListener('keydown',e=>{
+  const k=keyName(e);
+  if(k.startsWith('Arrow')||k===' ')e.preventDefault();
+  keys[k]=true;
+  if(k==='p')state==='paused'?start():pause();
+  else if((k===' '||k==='Enter')&&state!=='play'&&!$('screen').hidden&&e.target.tagName!=='BUTTON')start();
+});
+addEventListener('keyup',e=>{delete keys[keyName(e)]});
+let touch=null;
+addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('touchend',()=>{if(ac&&ac.state==='suspended')ac.resume()});
+const mouse=e=>{aim.x=e.clientX/S;aim.y=e.clientY/S};
+cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')mouse(e);else touch={id:e.pointerId,x:e.clientX,y:e.clientY}});
+cv.addEventListener('pointermove',e=>{
+  if(e.pointerType==='mouse')return mouse(e);
+  if(!touch||touch.id!==e.pointerId)return;
+  aim.x=clamp(aim.x+(e.clientX-touch.x)*1.35/S,10,W-10);aim.y=clamp(aim.y+(e.clientY-touch.y)*1.35/S,10,H-10);
+  touch.x=e.clientX;touch.y=e.clientY;
+});
+addEventListener('pointerup',()=>touch=null);addEventListener('pointercancel',()=>touch=null);
+addEventListener('blur',()=>pause(true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
+
+let prev=performance.now();
+function frame(now){
+  const dt=Math.min(.033,Math.max(0,(now-prev)/1000));prev=now;
+  if(state!=='paused'){
+    clock+=dt;shake-=dt;
+    if(state==='play')update(dt);
+    for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;const drag=Math.pow(.96,dt*60);p.vx*=drag;p.vy*=drag;p.life-=dt}
+    for(const t of texts){t.y-=28*dt;t.life-=dt}
+    for(const f of flashes)f.life-=dt;
+    parts=parts.filter(p=>p.life>0);texts=texts.filter(t=>t.life>0);flashes=flashes.filter(f=>f.life>0);
+  }
+  draw();requestAnimationFrame(frame);
+}
+reset();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
