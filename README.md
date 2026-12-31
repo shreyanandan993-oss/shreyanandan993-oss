@@ -14,28 +14,28 @@ B.Tech CSE (Data Science) student exploring AI, machine learning and data. I enj
   <tr>
     <th>Languages</th>
     <td>
-      <img src="https://cdn.simpleicons.org/c/00599C" alt="C" title="C" width="48" height="48" />
-      <img src="https://cdn.simpleicons.org/python/3776AB" alt="Python" title="Python" width="48" height="48" />
-      <img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript" title="JavaScript" width="48" height="48" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="C" title="C" width="42" height="42" />&nbsp;&nbsp;
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" title="Python" width="42" height="42" />&nbsp;&nbsp;
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript" width="42" height="42" />
     </td>
   </tr>
   <tr>
     <th>Frontend</th>
     <td>
-      <img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5" title="HTML5" width="48" height="48" />
-      <img src="https://img.shields.io/badge/%20-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" title="CSS3" width="48" height="48" />
-      <img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript" title="JavaScript" width="48" height="48" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5" title="HTML5" width="42" height="42" />&nbsp;&nbsp;
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3" title="CSS3" width="42" height="42" />&nbsp;&nbsp;
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript" width="42" height="42" />
     </td>
   </tr>
   <tr>
     <th>Backend &amp; scripting</th>
-    <td><img src="https://cdn.simpleicons.org/python/3776AB" alt="Python" title="Python" width="48" height="48" /></td>
+    <td><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" title="Python" width="42" height="42" /></td>
   </tr>
   <tr>
     <th>SQL &amp; DBMS</th>
     <td>
-      <img src="https://cdn.simpleicons.org/mysql/4479A1" alt="SQL" title="SQL" width="48" height="48" />
-      <img src="https://cdn.simpleicons.org/postgresql/4169E1" alt="DBMS and RDBMS concepts" title="DBMS and RDBMS concepts" width="48" height="48" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="SQL" title="SQL" width="42" height="42" />&nbsp;&nbsp;
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="DBMS and RDBMS concepts" title="DBMS and RDBMS concepts" width="42" height="42" />
     </td>
   </tr>
 </table>
@@ -43,13 +43,13 @@ B.Tech CSE (Data Science) student exploring AI, machine learning and data. I enj
 ### Tools &amp; AI assistants
 
 <p align="left">
-  <img src="https://cdn.simpleicons.org/google/4285F4" alt="Google Antigravity" title="Google Antigravity" width="48" height="48" />
-  <img src="https://cdn.simpleicons.org/claude/D97757" alt="Claude" title="Claude" width="48" height="48" />
-  <img src="https://img.shields.io/badge/%20-412991?style=for-the-badge&logo=openai&logoColor=white" alt="OpenAI Codex" title="OpenAI Codex" width="48" height="48" />
-  <img src="https://cdn.simpleicons.org/google/4285F4" alt="Google Stitch" title="Google Stitch" width="48" height="48" />
-  <img src="https://cdn.simpleicons.org/github/181717" alt="GitHub" title="GitHub" width="48" height="48" />
-  <img src="https://img.shields.io/badge/%20-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Visual Studio Code" title="Visual Studio Code" width="48" height="48" />
-  <img src="https://cdn.simpleicons.org/githubcopilot/000000" alt="GitHub Copilot" title="GitHub Copilot" width="48" height="48" />
+  <img src="https://cdn.simpleicons.org/google/4285F4" alt="Google Antigravity" title="Google Antigravity" width="42" height="42" />&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/claude/D97757" alt="Claude" title="Claude" width="42" height="42" />&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/%20-412991?style=for-the-badge&amp;logo=openai&amp;logoColor=white" alt="OpenAI Codex" title="OpenAI Codex" width="42" height="42" />&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/google/4285F4" alt="Google Stitch" title="Google Stitch" width="42" height="42" />&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/github/6e7681" alt="GitHub" title="GitHub" width="42" height="42" />&nbsp;&nbsp;
+  <img src="https://img.shields.io/badge/%20-007ACC?style=for-the-badge&amp;logo=visualstudiocode&amp;logoColor=white" alt="Visual Studio Code" title="Visual Studio Code" width="42" height="42" />&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/githubcopilot/6e7681" alt="GitHub Copilot" title="GitHub Copilot" width="42" height="42" />
 </p>
 
 ## Projects
@@ -76,10 +76,6 @@ B.Tech CSE (Data Science) student exploring AI, machine learning and data. I enj
     </td>
   </tr>
 </table>
-
-## Certifications
-
-No certifications are currently listed in the Certifications section of my LinkedIn profile.
 
 ### Project notes
 
@@ -108,9 +104,9 @@ Outside of coursework and projects, I enjoy dancing, making and editing videos, 
 ## Connect with me
 
 <p align="left">
-  <a href="https://www.linkedin.com/in/shreya-nandan-738336415/" aria-label="LinkedIn profile"><img src="https://img.shields.io/badge/%20-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" title="LinkedIn" width="48" height="48" /></a>
-  <a href="https://www.instagram.com/theycalllmeshreyaaa/" aria-label="Instagram profile"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram" title="Instagram" width="48" height="48" /></a>
-  <a href="https://t.me/Shreyanandan" aria-label="Telegram profile"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram" title="Telegram" width="48" height="48" /></a>
-  <a href="mailto:shreyanandan993@gmail.com" aria-label="Email Shreya"><img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Gmail" title="Gmail" width="48" height="48" /></a>
-  <a href="https://github.com/shreyanandan993-oss" aria-label="GitHub profile"><img src="https://cdn.simpleicons.org/github/181717" alt="GitHub" title="GitHub" width="48" height="48" /></a>
+  <a href="https://www.linkedin.com/in/shreya-nandan-738336415/" aria-label="LinkedIn profile"><img src="https://img.icons8.com/color/96/linkedin.png" alt="LinkedIn" title="LinkedIn" width="48" height="48" /></a>&nbsp;&nbsp;
+  <a href="https://www.instagram.com/theycalllmeshreyaaa/" aria-label="Instagram profile"><img src="https://img.icons8.com/color/96/instagram-new.png" alt="Instagram" title="Instagram" width="48" height="48" /></a>&nbsp;&nbsp;
+  <a href="https://t.me/Shreyanandan" aria-label="Telegram profile"><img src="https://img.icons8.com/color/96/telegram-app.png" alt="Telegram" title="Telegram" width="48" height="48" /></a>&nbsp;&nbsp;
+  <a href="mailto:shreyanandan993@gmail.com" aria-label="Email Shreya"><img src="https://img.icons8.com/color/96/gmail-new.png" alt="Gmail" title="Gmail" width="48" height="48" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/shreyanandan993-oss" aria-label="GitHub profile"><img src="https://img.icons8.com/ios-glyphs/90/6e7681/github.png" alt="GitHub" title="GitHub" width="48" height="48" /></a>
 </p>
