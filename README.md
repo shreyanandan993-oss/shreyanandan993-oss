@@ -23,7 +23,7 @@ B.Tech CSE (Data Science) student exploring AI, machine learning and data. I enj
     <th>Frontend</th>
     <td>
       <img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5" title="HTML5" width="48" height="48" />
-      <img src="https://cdn.simpleicons.org/css3/1572B6" alt="CSS3" title="CSS3" width="48" height="48" />
+      <img src="https://img.shields.io/badge/%20-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" title="CSS3" width="48" height="48" />
       <img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript" title="JavaScript" width="48" height="48" />
     </td>
   </tr>
@@ -45,10 +45,10 @@ B.Tech CSE (Data Science) student exploring AI, machine learning and data. I enj
 <p align="left">
   <img src="https://cdn.simpleicons.org/google/4285F4" alt="Google Antigravity" title="Google Antigravity" width="48" height="48" />
   <img src="https://cdn.simpleicons.org/claude/D97757" alt="Claude" title="Claude" width="48" height="48" />
-  <img src="https://cdn.simpleicons.org/openai/412991" alt="OpenAI Codex" title="OpenAI Codex" width="48" height="48" />
+  <img src="https://img.shields.io/badge/%20-412991?style=for-the-badge&logo=openai&logoColor=white" alt="OpenAI Codex" title="OpenAI Codex" width="48" height="48" />
   <img src="https://cdn.simpleicons.org/google/4285F4" alt="Google Stitch" title="Google Stitch" width="48" height="48" />
   <img src="https://cdn.simpleicons.org/github/181717" alt="GitHub" title="GitHub" width="48" height="48" />
-  <img src="https://cdn.simpleicons.org/visualstudiocode/007ACC" alt="Visual Studio Code" title="Visual Studio Code" width="48" height="48" />
+  <img src="https://img.shields.io/badge/%20-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Visual Studio Code" title="Visual Studio Code" width="48" height="48" />
   <img src="https://cdn.simpleicons.org/githubcopilot/000000" alt="GitHub Copilot" title="GitHub Copilot" width="48" height="48" />
 </p>
 
@@ -108,7 +108,7 @@ Outside of coursework and projects, I enjoy dancing, making and editing videos, 
 ## Connect with me
 
 <p align="left">
-  <a href="https://www.linkedin.com/in/shreya-nandan-738336415/" aria-label="LinkedIn profile"><img src="https://cdn.simpleicons.org/linkedin/0A66C2" alt="LinkedIn" title="LinkedIn" width="48" height="48" /></a>
+  <a href="https://www.linkedin.com/in/shreya-nandan-738336415/" aria-label="LinkedIn profile"><img src="https://img.shields.io/badge/%20-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" title="LinkedIn" width="48" height="48" /></a>
   <a href="https://www.instagram.com/theycalllmeshreyaaa/" aria-label="Instagram profile"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram" title="Instagram" width="48" height="48" /></a>
   <a href="https://t.me/Shreyanandan" aria-label="Telegram profile"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram" title="Telegram" width="48" height="48" /></a>
   <a href="mailto:shreyanandan993@gmail.com" aria-label="Email Shreya"><img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Gmail" title="Gmail" width="48" height="48" /></a>
