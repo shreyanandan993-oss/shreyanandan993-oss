@@ -46,10 +46,10 @@ B.Tech CSE (Data Science) student exploring AI, machine learning and data. I enj
   <a href="https://antigravity.google/" aria-label="Google Antigravity"><img src="https://antigravity.google/assets/brand/logos/antigravity-symbol-full-color.svg" alt="Google Antigravity" title="Google Antigravity" width="48" height="48" /></a>&nbsp;&nbsp;
   <a href="https://gemini.google.com/" aria-label="Google Gemini"><img src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt="Google Gemini" title="Google Gemini" width="48" height="48" /></a>&nbsp;&nbsp;
   <a href="https://claude.ai/" aria-label="Claude"><img src="https://cdn.simpleicons.org/claude/D97757" alt="Claude" title="Claude" width="48" height="48" /></a>&nbsp;&nbsp;
-  <a href="https://openai.com/codex/" aria-label="OpenAI Codex"><img src="https://cdn.simpleicons.org/openai/412991" alt="OpenAI Codex" title="OpenAI Codex" width="48" height="48" /></a>&nbsp;&nbsp;
+  <a href="https://openai.com/codex/" aria-label="OpenAI Codex"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v15/icons/openai.svg" alt="OpenAI Codex" title="OpenAI Codex" width="48" height="48" /></a>&nbsp;&nbsp;
   <a href="https://github.com/" aria-label="GitHub"><img src="https://cdn.simpleicons.org/github/8B949E" alt="GitHub" title="GitHub" width="48" height="48" /></a>&nbsp;&nbsp;
   <a href="https://github.com/features/copilot" aria-label="GitHub Copilot"><img src="https://cdn.simpleicons.org/githubcopilot/239EFD" alt="GitHub Copilot" title="GitHub Copilot" width="48" height="48" /></a>&nbsp;&nbsp;
-  <a href="https://code.visualstudio.com/" aria-label="Visual Studio Code"><img src="https://cdn.simpleicons.org/visualstudiocode/007ACC" alt="Visual Studio Code" title="Visual Studio Code" width="48" height="48" /></a>&nbsp;&nbsp;
+  <a href="https://code.visualstudio.com/" aria-label="Visual Studio Code"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="Visual Studio Code" title="Visual Studio Code" width="48" height="48" /></a>&nbsp;&nbsp;
   <a href="https://stitch.withgoogle.com/" aria-label="Google Stitch"><img src="https://www.gstatic.com/labs-code/stitch/favicon-512x512.png" alt="Google Stitch" title="Google Stitch" width="48" height="48" /></a>
 </p>
 
