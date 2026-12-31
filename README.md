@@ -38,27 +38,38 @@ B.Tech CSE (Data Science) student exploring AI, machine learning and data. I enj
   <img alt="GitHub Copilot" src="https://img.shields.io/badge/Copilot-000000?style=for-the-badge&logo=githubcopilot&logoColor=white" />
 </p>
 
-## Featured project · Glowloop Arcade
+## Projects
 
-A small browser arcade built around a playful pause during busy work or study days. Guide a firefly through a glowing night, draw loops around wisps, collect golden bonuses and dodge gloom before sunrise.
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <a href="https://glowloop-arcade-game.onrender.com/"><img src="https://raw.githubusercontent.com/shreyanandan993-oss/glowloop-arcade-game/main/assets/glowloop-logo.png" alt="Glowloop Arcade game logo" width="260" /></a>
+      <h3><a href="https://github.com/shreyanandan993-oss/glowloop-arcade-game">Glowloop Arcade</a></h3>
+      <p>A little glowing arcade break for busy work or study days. Draw light loops around wisps, collect bonuses and dodge gloom.</p>
+      <p><a href="https://glowloop-arcade-game.onrender.com/">▶ Play</a> · <a href="https://github.com/shreyanandan993-oss/glowloop-arcade-game">Source</a></p>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://drape-dew-store.onrender.com/"><img src="https://raw.githubusercontent.com/shreyanandan993-oss/drape-and-dew/main/docs/visuals/shopping-journey.svg" alt="Drape and Dew shopping experience concept" width="260" /></a>
+      <h3><a href="https://github.com/shreyanandan993-oss/drape-and-dew">Drape &amp; Dew</a></h3>
+      <p>A fashion and beauty storefront prototype exploring product discovery, shade previews and personal shopping guidance. Includes the Dewdrop Dash mini-game.</p>
+      <p><a href="https://drape-dew-store.onrender.com/">Live demo</a> · <a href="https://drape-and-dew.vercel.app/">Vercel</a> · <a href="https://github.com/shreyanandan993-oss/drape-and-dew">Source</a></p>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <a href="https://learnmate-ai-one.vercel.app/"><img src="https://raw.githubusercontent.com/shreyanandan993-oss/LearnMate-AI/main/assets/hero-wide.webp" alt="LearnMate AI learning platform preview" width="260" /></a>
+      <h3><a href="https://github.com/shreyanandan993-oss/LearnMate-AI">LearnMate AI</a></h3>
+      <p>A student learning workspace concept with an AI Study Buddy, quizzes, study tools, a PDF vault and study groups.</p>
+      <p><a href="https://learnmate-ai-one.vercel.app/">Live preview</a> · <a href="https://github.com/shreyanandan993-oss/LearnMate-AI">Source</a></p>
+    </td>
+  </tr>
+</table>
 
-[![Glowloop Arcade logo](https://raw.githubusercontent.com/shreyanandan993-oss/glowloop-arcade-game/main/assets/glowloop-logo.png)](https://glowloop-arcade-game.onrender.com/)
+### Project notes
 
-**Play:** [Live Render game](https://glowloop-arcade-game.onrender.com/) · **Source:** [GitHub repository](https://github.com/shreyanandan993-oss/glowloop-arcade-game)
+**Glowloop Arcade** is built with HTML, CSS and JavaScript, with Python used to package the game for upload. Created with support from Claude AI. [Play it](https://glowloop-arcade-game.onrender.com/) · [View the repository](https://github.com/shreyanandan993-oss/glowloop-arcade-game).
 
-Built with HTML, CSS and JavaScript, with Python used to package the game for upload. Created with support from Claude AI.
+**Drape & Dew** is a prototype, not a live checkout service. It explores a searchable catalogue, category filters, shade previews, saved items and personalized shopping guidance. [Open the Render demo](https://drape-dew-store.onrender.com/) · [Open the Vercel preview](https://drape-and-dew.vercel.app/) · [View the repository](https://github.com/shreyanandan993-oss/drape-and-dew).
 
-## Featured project · Drape & Dew
-
-Drape & Dew is a fashion and beauty storefront prototype for makeup, skincare, apparel and accessories. It explores a familiar shopping problem: products and information can be spread across separate categories, while comparing options such as makeup shades takes extra effort. The storefront brings discovery, category filters, shade previews, product details, saved items and personalized shopping guidance into one responsive experience.
-
-**Explore:** [Live Render storefront](https://drape-dew-store.onrender.com/) · [Vercel preview](https://drape-and-dew.vercel.app/) · [Source code](https://github.com/shreyanandan993-oss/drape-and-dew)
-
-### Dewdrop Dash 🐍
-
-A small Snake-inspired game coded in JavaScript. This looping animation shows the dewdrop trail moving around a charm; open the storefront to play the interactive version.
-
-[![Animated preview of Dewdrop Dash](https://raw.githubusercontent.com/shreyanandan993-oss/drape-and-dew/main/docs/visuals/dewdrop-dash-loop.svg)](https://drape-dew-store.onrender.com/)
+**LearnMate AI** is a learning platform prototype for active revision. It is a fork of [Hiron’s LearnMate AI](https://github.com/hironbiswas57-droid/LEARNINGBUDDY). [Open the live preview](https://learnmate-ai-one.vercel.app/) · [View the repository](https://github.com/shreyanandan993-oss/LearnMate-AI).
 
 ## What I’m exploring
 
@@ -66,20 +77,24 @@ A small Snake-inspired game coded in JavaScript. This looping animation shows th
 - Building friendly web experiences with JavaScript
 - How thoughtful design can make digital tools easier to use
 
-## Featured project · LearnMate AI
-
-[LearnMate AI](https://github.com/shreyanandan993-oss/LearnMate-AI) — a learning platform prototype that helps students bring scattered study materials into one workspace. It combines a guided AI Study Buddy, quizzes, interactive study tools, a PDF vault and study groups to support active revision.
-
-**Explore:** [Live preview](https://learnmate-ai-one.vercel.app/) · [Source code](https://github.com/shreyanandan993-oss/LearnMate-AI)
-
-This project is a fork of [Hiron’s LearnMate AI](https://github.com/hironbiswas57-droid/LEARNINGBUDDY).
-
 ## 🎵 On repeat
 
 A live card showing my current or recently played Spotify tracks. It refreshes as my listening activity changes.
 
 ![Spotify recently played](https://spotify-recently-played.jeffreyca.workers.dev/svg?user=31zogpu7jg7vehwb7vhqgde6yxle)
 
-## Find me
+## Hobbies
 
-[LinkedIn](https://www.linkedin.com/in/shreya-nandan-738336415/) · [GitHub](https://github.com/shreyanandan993-oss)
+Outside of coursework and projects, I enjoy dancing, making and editing videos, coding in different languages, travelling, exploring different foods and keeping up with fashion.
+
+## Connect with me
+
+Click an icon to visit the corresponding profile or contact link.
+
+<p align="left">
+  <a href="https://www.linkedin.com/in/shreya-nandan-738336415/" aria-label="LinkedIn profile"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
+  <a href="https://www.instagram.com/theycalllmeshreyaaa/" aria-label="Instagram profile"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" /></a>
+  <a href="https://t.me/Shreyanandan" aria-label="Telegram profile"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" /></a>
+  <a href="mailto:shreyanandan993@gmail.com" aria-label="Email Shreya"><img alt="Gmail" src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
+  <a href="https://github.com/shreyanandan993-oss" aria-label="GitHub profile"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
+</p>
