@@ -43,13 +43,14 @@ B.Tech CSE (Data Science) student exploring AI, machine learning and data. I enj
 ### Tools &amp; AI assistants
 
 <p align="left">
-  <img src="https://cdn.simpleicons.org/google/4285F4" alt="Google Antigravity" title="Google Antigravity" width="42" height="42" />&nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/claude/D97757" alt="Claude" title="Claude" width="42" height="42" />&nbsp;&nbsp;
-  <img src="https://img.shields.io/badge/%20-412991?style=for-the-badge&amp;logo=openai&amp;logoColor=white" alt="OpenAI Codex" title="OpenAI Codex" width="42" height="42" />&nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/google/4285F4" alt="Google Stitch" title="Google Stitch" width="42" height="42" />&nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/github/6e7681" alt="GitHub" title="GitHub" width="42" height="42" />&nbsp;&nbsp;
-  <img src="https://img.shields.io/badge/%20-007ACC?style=for-the-badge&amp;logo=visualstudiocode&amp;logoColor=white" alt="Visual Studio Code" title="Visual Studio Code" width="42" height="42" />&nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/githubcopilot/6e7681" alt="GitHub Copilot" title="GitHub Copilot" width="42" height="42" />
+  <a href="https://antigravity.google/" aria-label="Google Antigravity"><img src="https://antigravity.google/assets/brand/logos/antigravity-symbol-full-color.svg" alt="Google Antigravity" title="Google Antigravity" width="48" height="48" /></a>&nbsp;&nbsp;
+  <a href="https://gemini.google.com/" aria-label="Google Gemini"><img src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt="Google Gemini" title="Google Gemini" width="48" height="48" /></a>&nbsp;&nbsp;
+  <a href="https://claude.ai/" aria-label="Claude"><img src="https://cdn.simpleicons.org/claude/D97757" alt="Claude" title="Claude" width="48" height="48" /></a>&nbsp;&nbsp;
+  <a href="https://openai.com/codex/" aria-label="OpenAI Codex"><img src="https://cdn.simpleicons.org/openai/412991" alt="OpenAI Codex" title="OpenAI Codex" width="48" height="48" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/" aria-label="GitHub"><img src="https://cdn.simpleicons.org/github/8B949E" alt="GitHub" title="GitHub" width="48" height="48" /></a>&nbsp;&nbsp;
+  <a href="https://github.com/features/copilot" aria-label="GitHub Copilot"><img src="https://cdn.simpleicons.org/githubcopilot/239EFD" alt="GitHub Copilot" title="GitHub Copilot" width="48" height="48" /></a>&nbsp;&nbsp;
+  <a href="https://code.visualstudio.com/" aria-label="Visual Studio Code"><img src="https://cdn.simpleicons.org/visualstudiocode/007ACC" alt="Visual Studio Code" title="Visual Studio Code" width="48" height="48" /></a>&nbsp;&nbsp;
+  <a href="https://stitch.withgoogle.com/" aria-label="Google Stitch"><img src="https://www.gstatic.com/labs-code/stitch/favicon-512x512.png" alt="Google Stitch" title="Google Stitch" width="48" height="48" /></a>
 </p>
 
 ## Projects
@@ -63,7 +64,7 @@ B.Tech CSE (Data Science) student exploring AI, machine learning and data. I enj
       <p><a href="https://glowloop-arcade-game.onrender.com/">▶ Play</a> · <a href="https://github.com/shreyanandan993-oss/glowloop-arcade-game">Source</a></p>
     </td>
     <td align="center" valign="top" width="33%">
-      <a href="https://drape-dew-store.onrender.com/"><img src="https://raw.githubusercontent.com/shreyanandan993-oss/drape-and-dew/main/docs/visuals/shopping-journey.svg" alt="Drape and Dew shopping experience concept" width="260" /></a>
+      <a href="https://drape-dew-store.onrender.com/"><img src="https://raw.githubusercontent.com/shreyanandan993-oss/drape-and-dew/main/docs/visuals/drape-dew-logo.svg" alt="Drape & Dew logo" width="260" /></a>
       <h3><a href="https://github.com/shreyanandan993-oss/drape-and-dew">Drape &amp; Dew</a></h3>
       <p>A fashion and beauty storefront prototype exploring product discovery, shade previews and personal shopping guidance. Includes the Dewdrop Dash mini-game.</p>
       <p><a href="https://drape-dew-store.onrender.com/">Live demo</a> · <a href="https://drape-and-dew.vercel.app/">Vercel</a> · <a href="https://github.com/shreyanandan993-oss/drape-and-dew">Source</a></p>
