@@ -1,8 +1,42 @@
 # Hi, I’m Shreya Nandan 👋
 
+<div align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=900&color=E8798F&center=true&vCenter=true&width=820&lines=Shreya+Nandan+%7C+B.Tech+CSE+%28Data+Science%29+Student;Exploring+AI%2C+Machine+Learning+%26+Data;Building+with+Code%2C+Curiosity+%26+Creativity" alt="Typing animation introducing Shreya Nandan, a B.Tech CSE (Data Science) student" />
+</div>
+
 B.Tech CSE (Data Science) student exploring AI, machine learning and data. I enjoy building thoughtful, interactive projects that make everyday experiences clearer and more engaging.
 
 **Featured projects** · [Drape & Dew](https://github.com/shreyanandan993-oss/drape-and-dew) · [LearnMate AI](https://github.com/shreyanandan993-oss/LearnMate-AI)
+
+## Languages & Tech Stack
+
+### Languages and web foundations
+
+<p align="left">
+  <img alt="C" src="https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white" />
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
+  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111" />
+</p>
+
+### Areas I’m learning
+
+- 🎨 **Frontend:** HTML, CSS and JavaScript for responsive, interactive web experiences
+- ⚙️ **Backend & scripting:** Python fundamentals and small project utilities
+- 🗄️ **Databases:** SQL, DBMS and RDBMS concepts
+
+### Tools & AI assistants
+
+<p align="left">
+  <img alt="Google Antigravity" src="https://img.shields.io/badge/Antigravity-4285F4?style=for-the-badge&logo=google&logoColor=white" />
+  <img alt="Claude" src="https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=claude&logoColor=white" />
+  <img alt="OpenAI Codex" src="https://img.shields.io/badge/Codex-412991?style=for-the-badge&logo=openai&logoColor=white" />
+  <img alt="Google Stitch" src="https://img.shields.io/badge/Stitch-4285F4?style=for-the-badge&logo=google&logoColor=white" />
+  <img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
+  <img alt="Visual Studio Code" src="https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" />
+  <img alt="GitHub Copilot" src="https://img.shields.io/badge/Copilot-000000?style=for-the-badge&logo=githubcopilot&logoColor=white" />
+</p>
 
 ## Featured project · Drape & Dew
 
