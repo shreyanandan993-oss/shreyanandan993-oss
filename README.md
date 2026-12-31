@@ -6,7 +6,7 @@
 
 B.Tech CSE (Data Science) student exploring AI, machine learning and data. I enjoy building thoughtful, interactive projects that make everyday experiences clearer and more engaging.
 
-**Featured projects** · [Drape & Dew](https://github.com/shreyanandan993-oss/drape-and-dew) · [LearnMate AI](https://github.com/shreyanandan993-oss/LearnMate-AI)
+**Featured projects** · [Glowloop Arcade](https://github.com/shreyanandan993-oss/glowloop-arcade-game) · [Drape & Dew](https://github.com/shreyanandan993-oss/drape-and-dew) · [LearnMate AI](https://github.com/shreyanandan993-oss/LearnMate-AI)
 
 ## Languages & Tech Stack
 
@@ -37,6 +37,16 @@ B.Tech CSE (Data Science) student exploring AI, machine learning and data. I enj
   <img alt="Visual Studio Code" src="https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" />
   <img alt="GitHub Copilot" src="https://img.shields.io/badge/Copilot-000000?style=for-the-badge&logo=githubcopilot&logoColor=white" />
 </p>
+
+## Featured project · Glowloop Arcade
+
+A small browser arcade built around a playful pause during busy work or study days. Guide a firefly through a glowing night, draw loops around wisps, collect golden bonuses and dodge gloom before sunrise.
+
+[![Glowloop Arcade logo](https://raw.githubusercontent.com/shreyanandan993-oss/glowloop-arcade-game/main/assets/glowloop-logo.png)](https://glowloop-arcade-game.onrender.com/)
+
+**Play:** [Live Render game](https://glowloop-arcade-game.onrender.com/) · **Source:** [GitHub repository](https://github.com/shreyanandan993-oss/glowloop-arcade-game)
+
+Built with HTML, CSS and JavaScript, with Python used to package the game for upload. Created with support from Claude AI.
 
 ## Featured project · Drape & Dew
 
